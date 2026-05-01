@@ -267,15 +267,15 @@ export default function Session() {
             </div>
           ) : (
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, justifyContent: 'center', maxWidth: 340, zIndex: 1 }}>
-              {['Physics', 'Chemistry', 'Biology', 'Astronomy', 'Math', 'Earth Science'].map((t) => (
+              {/* {['Physics', 'Chemistry', 'Biology', 'Astronomy', 'Math', 'Earth Science'].map((t) => (
                 <span key={t} style={{ padding: '4px 10px', borderRadius: 20, fontSize: 11, fontWeight: 500, background: '#F0EBFF', color: '#5B21B6', border: '1px solid #DDD6FE' }}>{t}</span>
-              ))}
+              ))} */}
             </div>
           )}
 
           <div style={{ position: 'absolute', bottom: 20, left: 0, right: 0, display: 'flex', justifyContent: 'center', zIndex: 1 }}>
             <p style={{ fontSize: 12, color: '#6B7280', background: '#F0EBFF', padding: '6px 16px', borderRadius: 20, border: '1px solid #DDD6FE', fontWeight: 500 }}>
-              {!sessionStarted && '💡 Click Start Session to connect'}
+              {!sessionStarted && ' Click Start Session to connect'}
               {sessionStarted && !isConnected && '⏳ Establishing connection…'}
               {isConnected && !isRecording && '🎤 Press Start Talking to ask a question'}
               {isRecording && '⏹ Press Stop when done speaking'}
@@ -386,12 +386,12 @@ export default function Session() {
 
         {/* Stats */}
         <div style={{ display: 'flex', borderRadius: 14, overflow: 'hidden', border: '1.5px solid #EAEAF0', background: '#FFFFFF' }}>
-          {[{ v: '4.9', l: 'Rating' }, { v: '41K', l: 'Sessions' }, { v: '<1s', l: 'Response' }].map(({ v, l }, i) => (
+          {/* {[{ v: '4.9', l: 'Rating' }, { v: '41K', l: 'Sessions' }, { v: '<1s', l: 'Response' }].map(({ v, l }, i) => (
             <div key={l} style={{ padding: '10px 18px', textAlign: 'center', borderRight: i < 2 ? '1px solid #EAEAF0' : 'none' }}>
               <p style={{ fontSize: 14, fontWeight: 700, color: '#5B21B6', fontFamily: 'Space Grotesk, sans-serif' }}>{v}</p>
               <p style={{ fontSize: 10, color: '#9CA3AF', marginTop: 1, fontWeight: 500 }}>{l}</p>
             </div>
-          ))}
+          ))} */}
         </div>
       </div>
     </div>

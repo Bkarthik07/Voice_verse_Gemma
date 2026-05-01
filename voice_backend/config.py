@@ -3,6 +3,9 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
+# ── Hugging Face Auth ─────────────────────────────────────────────────
+HF_TOKEN = os.getenv("HUGGINGFACE_TOKEN", None)
+
 # ── General ──────────────────────────────────────────────────────────
 SAMPLE_RATE = 16000
 CHUNK_SIZE  = 1024
@@ -11,13 +14,26 @@ CHUNK_SIZE  = 1024
 WHISPER_MODEL   = "tiny.en"
 WHISPER_THREADS = max(1, os.cpu_count() // 2)
 
-# ── LLM (Flan-T5 + LoRA) ────────────────────────────────────────────
-LLM_MODEL_ID       = "google/flan-t5-base"
-LLM_MAX_NEW_TOKENS = 150
-LLM_DO_SAMPLE      = False
-LLM_TEMPERATURE    = 1.0
-ADAPTER_PATH               = "best_adapter"
-ADAPTER_GDRIVE_FOLDER_ID   = "1wrwrYth78Z4IIfaPGtnjUQBO8cuYQSMR"
+# ── LLM ─────────────────────────────────────────────────
+LLM_MODEL_ID       = "google/gemma-2-2b-it"
+LLM_MAX_NEW_TOKENS = 80           # voice replies need at most 2-3 short sentences
+LLM_DO_SAMPLE      = False        # greedy decoding — faster & more deterministic
+LLM_TEMPERATURE    = 1.0          # unused when DO_SAMPLE=False
+LLM_TOP_P          = 1.0          # unused when DO_SAMPLE=False
+LLM_4BIT           = True          # Enable BitsAndBytes 4-bit quantization
+ADAPTER_PATH               = None  # No LoRA adapter for Gemma base
+ADAPTER_GDRIVE_FOLDER_ID   = None
+
+# ── LLM Context Memory ───────────────────────────────────────
+LLM_MAX_HISTORY_TURNS  = 4     # 4 turns reduces prefill token cost vs 6
+LLM_MAX_CONTEXT_TOKENS = 700   # tighter budget keeps prompts shorter
+LLM_HISTORY_TTL_SECS   = 7200  # Redis TTL: 2 hours of inactivity drops history
+
+# ── Redis (context memory store) ──────────────────────────────
+REDIS_HOST = os.getenv("REDIS_HOST", "localhost")
+REDIS_PORT = int(os.getenv("REDIS_PORT", "6379"))
+REDIS_DB   = int(os.getenv("REDIS_DB",   "0"))
+REDIS_PASSWORD = os.getenv("REDIS_PASSWORD", None)
 
 # ── Piper TTS ────────────────────────────────────────────────────────
 TTS_MODEL_PATH  = "en_US-amy-medium.onnx"

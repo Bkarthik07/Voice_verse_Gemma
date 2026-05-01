@@ -6,11 +6,12 @@ python-multipart>=0.0.6
 
 # ── AI / ML ──────────────────────────────────────────────────────────
 faster-whisper
-transformers>=4.41.0
+transformers>=4.44.0          # Gemma-2 requires 4.44+
 torch
+accelerate>=0.31.0            # required for device_map="auto" + 4-bit
+bitsandbytes>=0.43.0          # 4-bit NF4 quantization
+redis>=5.0.0                  # context memory store
 piper-tts>=1.2.0
-peft>=0.10.0
-gdown>=5.1.0
 requests
 numpy
 scipy

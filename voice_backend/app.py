@@ -216,6 +216,11 @@ async def websocket_endpoint(
         sender_task.cancel()
         active_connections.pop(ws_sid, None)
         session_user_map.pop(ws_sid, None)
+        # Signal LLM worker to clear Redis history for this session
+        try:
+            text_stt.put_nowait((ws_sid, "__CLEAR__", None))
+        except Exception:
+            pass  # queue full — Redis TTL will expire history naturally
 
 
 if __name__ == "__main__":
