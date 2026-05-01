@@ -216,3 +216,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ML Model binary files (large — use Git LFS or store externally)
+*.onnx
+*.onnx.json
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.gguf
+
+# Python virtual environments
+venv*/
+.venv*/
